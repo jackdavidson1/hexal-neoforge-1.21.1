@@ -18,7 +18,7 @@ import kotlin.math.min
  */
 data class ItemRecord(var item: Item, var components : PatchedDataComponentMap, var count: Long) {
     constructor(stack: ItemStack) :
-            this(stack.item, PatchedDataComponentMap.fromPatch(stack.components, stack.componentsPatch), stack.count.toLong())
+            this(stack.item, PatchedDataComponentMap.fromPatch(stack.item.components(), stack.componentsPatch), stack.count.toLong())
     constructor(item : Item, components : DataComponentPatch, count : Long):
             this(item, PatchedDataComponentMap.fromPatch(item.components(), components), count)
 
